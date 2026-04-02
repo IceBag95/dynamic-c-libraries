@@ -1,0 +1,4 @@
+./build/*
+./helper
+./main_exec
+./cache/*
