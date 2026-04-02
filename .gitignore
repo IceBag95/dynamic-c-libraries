@@ -1,4 +1,7 @@
-./build/*
-./helper
-./main_exec
-./cache/*
+build
+helper
+main_exec
+.cache
+.clangd
+.envrc
+
