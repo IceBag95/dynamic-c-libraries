@@ -34,6 +34,8 @@ endfunction()
 
 # ---- Library ----
 add_library(linked_list STATIC
+    src/code/arraylist.c
+    src/code/hashmap.c
     src/code/linked-list.c
 )
 
@@ -62,3 +64,15 @@ add_custom_command(TARGET type_agnostic_lists_main POST_BUILD
         $<TARGET_FILE:type_agnostic_lists_main>
         ${CMAKE_SOURCE_DIR}/main_exec
 )
+
+# ---- ArrayList Test Executable ----
+add_executable(arraylist_test
+    arraylist_test.c
+)
+
+target_link_libraries(arraylist_test
+    PRIVATE
+        linked_list
+)
+
+enable_project_warnings(arraylist_test)

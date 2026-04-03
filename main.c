@@ -1,37 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "linked-list.h"
+#include "src/headers/linked-list.h"
 
-// User-defined string type (example of how our system works with custom types)
-typedef struct string {
-    char* data;
-    size_t length;
-} string;
-
-// Helper functions for our custom string type
-string create_string(const char* str) {
-    string s;
-    s.length = strlen(str);
-    s.data = malloc(s.length + 1);
-    if (s.data) {
-        strcpy(s.data, str);
-    }
-    return s;
-}
-
-void print_string(string s) {
-    if (s.data) {
-        printf("\"%s\"", s.data);
-    } else {
-        printf("(null)");
-    }
-}
-
-// Define all the list essentials for the types we'll use
-DEFINE_LIST_ESSENTIALS(int)
-DEFINE_LIST_ESSENTIALS(float)
-DEFINE_LIST_ESSENTIALS(string)
+// Helper function no longer needed with char* strings
+// string create_string and print_string functions removed
 
 // Print functions for each type
 void print_int_list(List(int)* list) {
@@ -58,7 +31,11 @@ void print_string_list(List(string)* list) {
     printf("String List (size: %d): ", list->size);
     Node(string)* current = list->head;
     while (current) {
-        print_string(current->value);
+        if (current->value) {
+            printf("\"%s\"", current->value);
+        } else {
+            printf("(null)");
+        }
         printf(" -> ");
         current = current->next;
     }
@@ -97,9 +74,9 @@ int main(void) {
 
     // Add 3 elements to string list
     printf("\nAdding elements to string list...\n");
-    append(string_list, create_string("Hello"));
-    append(string_list, create_string("World"));
-    append(string_list, create_string("C Templates"));
+    append(string_list, "Hello");
+    append(string_list, "World");
+    append(string_list, "C Templates");
     print_string_list(string_list);
 
     printf("\n=== Lists after initial appends ===\n");
@@ -125,8 +102,8 @@ int main(void) {
 
     // Insert 2 elements in string list
     printf("\nInserting 2 elements in string list...\n");
-    insert(string_list, 0, create_string("Start"));  // Insert at beginning
-    insert(string_list, 3, create_string("Middle")); // Insert in middle
+    insert(string_list, 0, "Start");  // Insert at beginning
+    insert(string_list, 3, "Middle"); // Insert in middle
     printf("After inserts: ");
     print_string_list(string_list);
 
@@ -188,17 +165,12 @@ int main(void) {
 
     printf("\n=== All lists created and populated successfully! ===\n");
 
-    // Clean up string memory before freeing lists
-    Node(string)* current = string_list->head;
-    while (current) {
-        if (current->value.data) {
-            free(current->value.data);
-        }
-        current = current->next;
-    }
+    // Clean up memory
+    destroy_linkedlist_int(int_list);
+    destroy_linkedlist_float(float_list);
+    destroy_linkedlist_string(string_list);
 
-    // Note: In a complete implementation, we'd need cleanup functions 
-    // to properly free all nodes in each list. For this demo, we're 
+    // Note: The destroy functions properly free all nodes and their memory 
     // just freeing the list structures.
     free(int_list);
     free(float_list);
